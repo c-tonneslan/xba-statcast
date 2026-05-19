@@ -1,5 +1,7 @@
 import json
 import os
+import subprocess
+import sys
 
 import numpy as np
 import pandas as pd
@@ -49,3 +51,14 @@ def test_metrics():
     xgb_row = next(m for m in rep["metrics"] if m["model"] == "xgboost")
     assert xgb_row["auc"] > 0.85
     assert xgb_row["log_loss"] < 0.45
+
+
+def test_predict_cli_rejects_bad_ev():
+    """A 200 mph EV is impossible; the CLI should reject it."""
+    script = os.path.join(ROOT, "scripts", "predict.py")
+    result = subprocess.run(
+        [sys.executable, script, "--ev", "200", "--la", "10"],
+        capture_output=True, text=True,
+    )
+    assert result.returncode != 0
+    assert "ev" in result.stderr.lower()
