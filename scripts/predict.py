@@ -27,6 +27,8 @@ def main():
         raise SystemExit("ev must be 0-130 mph")
     if not -90 <= args.la <= 90:
         raise SystemExit("la must be between -90 and 90 degrees")
+    if not -90 <= args.pull <= 90:
+        raise SystemExit("pull must be between -90 and 90 degrees")
 
     row = np.array([[args.ev, args.la, args.pull, 1 if args.bats == "L" else 0]],
                    dtype=float)
