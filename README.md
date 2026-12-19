@@ -91,3 +91,7 @@ python scripts/charts.py
 ## Caveats
 
 The published Savant xBA also has sprint speed as a feature and uses a few seasons of training data instead of one. Mine misses about 0.04 in AUC versus the public version (theirs sits around 0.94 on similar holdouts). Sprint speed would close most of that gap. We also don't have the very last months of 2022 in the mirror, so the player-level numbers are a partial season.
+
+## License
+
+MIT
