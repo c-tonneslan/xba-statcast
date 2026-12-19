@@ -1,5 +1,7 @@
 # xba-statcast
 
+[![CI](https://github.com/c-tonneslan/xba-statcast/actions/workflows/ci.yml/badge.svg)](https://github.com/c-tonneslan/xba-statcast/actions/workflows/ci.yml)
+
 An expected-batting-average (xBA) model trained on Statcast batted-ball data. Same idea as the public xBA stat on Baseball Savant: given how the ball came off the bat (exit velocity, launch angle, spray), what was the probability it ends up a hit?
 
 Trained on 130k batted balls from 2021 (10% of which is held back as an early-stopping validation set for XGBoost), tested on 98k from 2022 (the mirror stops in August). Statcast parquet files come from the [sportsdataverse/baseballr-data](https://github.com/sportsdataverse/baseballr-data) mirror.
